@@ -1,0 +1,135 @@
+from __future__ import annotations
+
+READING_TEXTS: list[dict] = [
+    {
+        "id": "en-a1-my-family",
+        "languageId": "en",
+        "level": "A1",
+        "title": "My Family",
+        "description": "Um texto curto sobre a família de Anna.",
+        "topic": "Leitura e interpretação",
+        "estimatedMinutes": 8,
+        "paragraphs": [
+            "Hello! My name is Anna. I am from Brazil, but I live in London with my family.",
+            "I have a small family. My father is a doctor and my mother is a teacher. I have one brother. His name is Lucas and he is ten years old.",
+            "We live in a house near a park. My brother and I go to school every day. On Sundays, we visit our grandmother. She lives in a small house in the countryside.",
+            "I love my family very much.",
+        ],
+        "glossary": [
+            {"word": "small", "translation": "pequena", "definition": "not big"},
+            {"word": "brother", "translation": "irmão", "definition": "a male sibling"},
+            {"word": "near", "translation": "perto de", "definition": "at a short distance from"},
+            {"word": "countryside", "translation": "zona rural / interior", "definition": "the land outside cities"},
+        ],
+        "questions": [
+            {"id": "q1", "question": "Where does Anna live?", "options": ["In Brazil", "In London", "In the countryside", "In a park"], "correctAnswer": "In London", "explanation": "Anna diz: 'I live in London with my family.'"},
+            {"id": "q2", "question": "What is Anna's mother's job?", "options": ["Doctor", "Teacher", "Student", "Nurse"], "correctAnswer": "Teacher", "explanation": "O texto diz: 'my mother is a teacher'."},
+            {"id": "q3", "question": "How old is Lucas?", "options": ["Eight", "Nine", "Ten", "Twelve"], "correctAnswer": "Ten", "explanation": "O texto informa: 'he is ten years old'."},
+            {"id": "q4", "question": "When do they visit their grandmother?", "options": ["On Mondays", "On Saturdays", "On Sundays", "Every day"], "correctAnswer": "On Sundays", "explanation": "Eles visitam a avó aos domingos: 'On Sundays, we visit our grandmother.'"},
+        ],
+    },
+    {
+        "id": "en-a2-market-day",
+        "languageId": "en",
+        "level": "A2",
+        "title": "A Day at the Market",
+        "description": "Uma história sobre um sábado no mercado local.",
+        "topic": "Leitura e interpretação",
+        "estimatedMinutes": 10,
+        "paragraphs": [
+            "Last Saturday, Emma decided to visit the farmers' market in her town. She woke up early because she wanted to buy fresh fruit and vegetables for the week.",
+            "When she arrived, the market was already busy. Many people were talking, laughing and choosing their food. Emma bought some apples, tomatoes and a big bunch of bananas. The seller was very friendly and gave her a discount.",
+            "After shopping, Emma sat on a bench and drank a cup of coffee. She watched the children playing near the fountain and listened to a street musician. It was a simple morning, but she felt happy and relaxed.",
+            "Next weekend, she plans to return with her friend Daniel so they can cook a healthy lunch together.",
+        ],
+        "glossary": [
+            {"word": "farmers' market", "translation": "feira de produtores", "definition": "a market where farmers sell food directly"},
+            {"word": "bunch", "translation": "cacho", "definition": "a group of things, like bananas, growing together"},
+            {"word": "discount", "translation": "desconto", "definition": "a reduction in price"},
+            {"word": "bench", "translation": "banco", "definition": "a long seat for two or more people"},
+        ],
+        "questions": [
+            {"id": "q1", "question": "Why did Emma wake up early?", "options": ["To go to work", "To buy fresh food", "To meet Daniel", "To listen to music"], "correctAnswer": "To buy fresh food", "explanation": "Ela acordou cedo porque queria comprar frutas e legumes frescos."},
+            {"id": "q2", "question": "What did the seller give Emma?", "options": ["A cup of coffee", "A free bunch of bananas", "A discount", "A bench"], "correctAnswer": "A discount", "explanation": "O vendedor foi simpático e deu um desconto a ela."},
+            {"id": "q3", "question": "What was the street musician doing?", "options": ["Selling fruit", "Playing music", "Playing with children", "Cooking lunch"], "correctAnswer": "Playing music", "explanation": "Emma ouviu um músico de rua ('street musician'), ou seja, ele estava tocando música."},
+            {"id": "q4", "question": "What does Emma plan to do next weekend?", "options": ["Go to the market alone", "Cook lunch with Daniel", "Buy a new bench", "Travel to another town"], "correctAnswer": "Cook lunch with Daniel", "explanation": "Ela pretende voltar com Daniel para cozinhar um almoço saudável juntos."},
+        ],
+    },
+    {
+        "id": "en-b1-small-habits",
+        "languageId": "en",
+        "level": "B1",
+        "title": "The Power of Small Habits",
+        "description": "Um artigo sobre como pequenos hábitos geram grandes mudanças.",
+        "topic": "Leitura e interpretação",
+        "estimatedMinutes": 12,
+        "paragraphs": [
+            "Many people believe that success requires big, dramatic changes. However, researchers who study behaviour suggest that small habits, repeated consistently, are often more powerful than occasional bursts of effort.",
+            "A habit is formed when a simple action is repeated in the same context until it becomes automatic. For example, if you read just five pages of a book before going to bed every night, you may finish several books in a year without feeling that you are making a huge effort.",
+            "The challenge is that progress is rarely visible at the beginning. This can be discouraging, especially when we compare ourselves to others. A useful strategy is to focus on the system rather than the goal: instead of asking 'What do I want to achieve?', ask 'What kind of person do I want to become?'",
+            "Language learners can benefit from this idea as well. Ten minutes of practice every day is usually more effective than two hours once a week. The key is to make the habit easy to start and hard to miss.",
+        ],
+        "glossary": [
+            {"word": "consistently", "translation": "consistentemente / com constância", "definition": "in a regular and repeated way"},
+            {"word": "bursts", "translation": "explosões / arrancadas", "definition": "short periods of intense activity"},
+            {"word": "discouraging", "translation": "desanimador", "definition": "making someone lose confidence or hope"},
+            {"word": "strategy", "translation": "estratégia", "definition": "a plan designed to achieve a goal"},
+        ],
+        "questions": [
+            {"id": "q1", "question": "What is the main idea of the text?", "options": ["Big changes are always necessary for success.", "Small consistent habits can be more effective than occasional effort.", "Reading before bed is the best way to learn languages.", "Goals are more important than systems."], "correctAnswer": "Small consistent habits can be more effective than occasional effort.", "explanation": "O texto defende que pequenos hábitos repetidos com constância são mais poderosos que esforços ocasionais."},
+            {"id": "q2", "question": "According to the text, why is progress at the beginning often difficult?", "options": ["Because habits are automatic.", "Because it is rarely visible.", "Because people read too many books.", "Because goals are too easy."], "correctAnswer": "Because it is rarely visible.", "explanation": "O texto afirma: 'progress is rarely visible at the beginning'."},
+            {"id": "q3", "question": "What strategy does the author suggest?", "options": ["Comparing yourself to others", "Focusing on the system instead of the goal", "Studying two hours once a week", "Avoiding difficult tasks"], "correctAnswer": "Focusing on the system instead of the goal", "explanation": "A estratégia sugerida é focar no sistema em vez da meta."},
+            {"id": "q4", "question": "For language learners, what does the author recommend?", "options": ["Practising ten minutes every day", "Studying only on weekends", "Reading five books per year", "Making the habit hard to start"], "correctAnswer": "Practising ten minutes every day", "explanation": "O texto diz que dez minutos de prática diária costumam ser mais eficazes do que duas horas uma vez por semana."},
+        ],
+    },
+    {
+        "id": "es-a1-mi-casa",
+        "languageId": "es",
+        "level": "A1",
+        "title": "Mi casa",
+        "description": "Texto curto em espanhol sobre a casa de Pablo.",
+        "topic": "Leitura e interpretação",
+        "estimatedMinutes": 7,
+        "paragraphs": [
+            "Hola, me llamo Pablo. Vivo en una casa pequeña con mi familia.",
+            "Mi casa tiene dos habitaciones, una cocina y un baño. Mi habitación es azul y tiene una cama, un escritorio y muchos libros.",
+            "En el jardín hay un árbol grande. Me gusta leer bajo el árbol por la tarde.",
+        ],
+        "glossary": [
+            {"word": "casa", "translation": "casa", "definition": "a building where people live"},
+            {"word": "habitaciones", "translation": "quartos", "definition": "rooms for sleeping"},
+            {"word": "jardín", "translation": "jardim", "definition": "an area with plants near a house"},
+        ],
+        "questions": [
+            {"id": "q1", "question": "¿De qué color es la habitación de Pablo?", "options": ["Verde", "Azul", "Blanca", "Roja"], "correctAnswer": "Azul", "explanation": "Pablo diz: 'Mi habitación es azul'."},
+            {"id": "q2", "question": "¿Qué hay en el jardín?", "options": ["Un coche", "Un árbol grande", "Una piscina", "Un perro"], "correctAnswer": "Un árbol grande", "explanation": "No jardim há uma árvore grande: 'En el jardín hay un árbol grande'."},
+            {"id": "q3", "question": "¿Qué le gusta hacer a Pablo por la tarde?", "options": ["Cocinar", "Leer bajo el árbol", "Ver televisión", "Dormir"], "correctAnswer": "Leer bajo el árbol", "explanation": "Ele gosta de ler embaixo da árvore à tarde."},
+        ],
+    },
+    {
+        "id": "fr-a1-ma-journee",
+        "languageId": "fr",
+        "level": "A1",
+        "title": "Ma journée",
+        "description": "Um texto curto em francês sobre a rotina de Claire.",
+        "topic": "Leitura e interpretação",
+        "estimatedMinutes": 7,
+        "paragraphs": [
+            "Je m'appelle Claire. Je suis française et je vis à Lyon.",
+            "Le matin, je me lève à sept heures. Je prends mon petit-déjeuner et je vais au travail en bus.",
+            "Le soir, j'aime lire un livre et écouter de la musique. Le week-end, je retrouve mes amis au café.",
+        ],
+        "glossary": [
+            {"word": "matin", "translation": "manhã", "definition": "the early part of the day"},
+            {"word": "travail", "translation": "trabalho", "definition": "a job or place of work"},
+            {"word": "amis", "translation": "amigos", "definition": "people you like and know well"},
+        ],
+        "questions": [
+            {"id": "q1", "question": "Où habite Claire ?", "options": ["À Paris", "À Lyon", "À Marseille", "Au Brésil"], "correctAnswer": "À Lyon", "explanation": "Claire diz: 'je vis à Lyon'."},
+            {"id": "q2", "question": "Comment va-t-elle au travail ?", "options": ["En voiture", "À pied", "En bus", "En train"], "correctAnswer": "En bus", "explanation": "Ela vai ao trabalho de ônibus: 'je vais au travail en bus'."},
+            {"id": "q3", "question": "Que fait-elle le week-end ?", "options": ["Elle travaille", "Elle retrouve ses amis au café", "Elle va à l'école", "Elle reste à la maison"], "correctAnswer": "Elle retrouve ses amis au café", "explanation": "Nos fins de semana ela encontra os amigos no café."},
+        ],
+    },
+]
+
+READING_IDS = {item["id"] for item in READING_TEXTS}

@@ -1,0 +1,102 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Perfil do usuário: leitura apenas do próprio documento.
+    // Escritas privilegiadas (XP, streak, níveis, conquistas, idiomas) passam
+    // exclusivamente pelo backend com o Admin SDK, que ignora estas regras.
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, delete: if false;
+      allow update: if isOwner(userId)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['name', 'photoURL', 'dailyGoalXP', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.dailyGoalXP is int
+        && request.resource.data.dailyGoalXP >= 10
+        && request.resource.data.dailyGoalXP <= 1000
+        && (!('photoURL' in request.resource.data)
+            || request.resource.data.photoURL == null
+            || request.resource.data.photoURL is string);
+    }
+
+    // Ranking é gerado e validado no servidor; clientes autenticados só leem.
+    match /leaderboard/{entryId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // Conteúdo pedagógico público: leitura liberada, escrita apenas via Admin SDK.
+    match /languages/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /lessons/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /vocabulary/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /achievements/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /readingTexts/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /listeningItems/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /writingPrompts/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /conversationScenarios/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Banco de exercícios: contém gabaritos e explicações. Nunca expor ao cliente;
+    // a API entrega versões sanitizadas por public_exercise().
+    match /exercises/{docId} {
+      allow read, write: if false;
+    }
+
+    // Coleções privadas de cada usuário: respostas, progresso, sessões, vocabulário
+    // pessoal, conversas com IA, consumo de IA, submissões e progresso de leitura,
+    // escuta e escrita. Acesso somente pelo backend (Admin SDK).
+    match /userLanguages/{docId} { allow read, write: if false; }
+    match /studySessions/{docId} { allow read, write: if false; }
+    match /userAnswers/{docId} { allow read, write: if false; }
+    match /userVocabulary/{docId} { allow read, write: if false; }
+    match /userAchievements/{docId} { allow read, write: if false; }
+    match /lessonProgress/{docId} { allow read, write: if false; }
+    match /userProgress/{docId} { allow read, write: if false; }
+    match /teacherConversations/{docId} { allow read, write: if false; }
+    match /conversationSessions/{docId} { allow read, write: if false; }
+    match /readingProgress/{docId} { allow read, write: if false; }
+    match /listeningProgress/{docId} { allow read, write: if false; }
+    match /writingSubmissions/{docId} { allow read, write: if false; }
+    match /sessionExercises/{docId} { allow read, write: if false; }
+    match /aiUsage/{docId} { allow read, write: if false; }
+
+    // Qualquer coleção não listada acima é negada por padrão.
+    match /{collection}/{docId} {
+      allow read, write: if false;
+    }
+  }
+}
