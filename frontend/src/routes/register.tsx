@@ -38,7 +38,7 @@ function RegisterPage() {
 
   return (
     <AuthLayout title="Crie sua conta" subtitle="Comece sua jornada gamificada para aprender idiomas com IA.">
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5">
         {(["name", "email", "password", "confirm"] as const).map((field) => (
           <div key={field}>
             <label className="mb-1 block text-sm font-semibold text-slate-700">
@@ -48,7 +48,7 @@ function RegisterPage() {
               {...register(field)}
               type={field === "password" || field === "confirm" ? "password" : field === "email" ? "email" : "text"}
               placeholder={field === "name" ? "Seu nome" : field === "email" ? "voce@email.com" : "••••••"}
-              className="w-full rounded-xl border px-4 py-2.5 outline-none focus:border-primary"
+              className="w-full rounded-xl border px-4 py-2 outline-none focus:border-primary"
             />
             {errors[field] && <p className="mt-1 text-xs text-rose-600">{errors[field]?.message}</p>}
           </div>
@@ -58,7 +58,7 @@ function RegisterPage() {
           <UserPlus className="h-4 w-4" /> {isSubmitting ? "Criando..." : "Criar conta"}
         </button>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-500">
+      <p className="mt-4 text-center text-sm text-slate-500">
         Já tem conta? <Link to="/login" className="font-bold text-primary hover:underline">Entrar</Link>
       </p>
     </AuthLayout>

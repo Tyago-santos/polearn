@@ -27,10 +27,10 @@ function ForgotPasswordPage() {
 
   return (
     <AuthLayout title="Recuperar senha" subtitle="Informe seu e-mail para receber o link de redefinição.">
-      <form onSubmit={submit} className="space-y-4">
+      <form onSubmit={submit} className="space-y-3.5">
         <div>
           <label className="mb-1 block text-sm font-semibold text-slate-700">E-mail</label>
-          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="voce@email.com" className="w-full rounded-xl border px-4 py-2.5 outline-none focus:border-primary" />
+          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="voce@email.com" className="w-full rounded-xl border px-4 py-2 outline-none focus:border-primary" />
         </div>
         {message && (
           <p className="flex items-start gap-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
@@ -42,7 +42,7 @@ function ForgotPasswordPage() {
           {loading ? "Enviando..." : "Enviar link"}
         </button>
       </form>
-      <p className="mt-5 text-center text-sm">
+      <p className="mt-4 text-center text-sm">
         <Link to="/login" className="font-bold text-primary hover:underline">Voltar para o login</Link>
       </p>
     </AuthLayout>
