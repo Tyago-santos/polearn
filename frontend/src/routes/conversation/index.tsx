@@ -44,8 +44,8 @@ function ConversationPage() {
         icon={<MessageCircle className="h-5 w-5" />}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="xl:col-span-2">
           <div className="grid gap-4 md:grid-cols-2">
             {data.scenarios.map((scenario) => (
               <div key={scenario.id} className="flex flex-col rounded-2xl border bg-white p-5 shadow-sm">

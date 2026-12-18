@@ -97,8 +97,8 @@ function TeacherPage() {
         actions={displayRemaining !== null ? <Badge className="bg-violet-100 text-violet-800">Chamadas de IA hoje: {displayRemaining}</Badge> : undefined}
       />
 
-      <div className="grid gap-5 lg:grid-cols-12">
-        <aside className="space-y-4 lg:col-span-3">
+      <div className="grid gap-5 xl:grid-cols-12">
+        <aside className="grid content-start gap-4 md:grid-cols-2 xl:col-span-3 xl:grid-cols-1">
           <div className="rounded-2xl border bg-white p-4 shadow-sm">
             <h2 className="mb-2 text-sm font-bold text-slate-800">Modo de estudo</h2>
             <div className="space-y-1.5">
@@ -140,7 +140,7 @@ function TeacherPage() {
           </div>
         </aside>
 
-        <section className="flex min-h-[70vh] flex-col rounded-2xl border bg-white shadow-sm lg:col-span-9">
+        <section className="flex min-h-[55vh] flex-col rounded-2xl border bg-white shadow-sm xl:col-span-9 xl:min-h-[70vh]">
           {!activeId ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
               <div className="mb-4 rounded-2xl bg-violet-100 p-4 text-violet-700"><Sparkles className="h-8 w-8" /></div>

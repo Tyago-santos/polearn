@@ -73,7 +73,7 @@ function ProfileContent({ me }: { me: NonNullable<ReturnType<typeof useMe>["data
       {error && <div className="mb-4"><ErrorBox message={error} /></div>}
       {message && <div className="mb-4 rounded-xl bg-emerald-50 p-3 text-sm font-medium text-emerald-800">{message}</div>}
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <form onSubmit={saveProfile} className="rounded-2xl border bg-white p-5 shadow-sm">
           <h2 className="mb-4 flex items-center gap-2 font-bold text-slate-900"><Settings2 className="h-4 w-4 text-primary" /> Dados pessoais e meta</h2>
           <div className="space-y-4">

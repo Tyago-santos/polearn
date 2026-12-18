@@ -61,8 +61,8 @@ function WritingPromptPage() {
         actions={<div className="flex gap-2"><Badge>{prompt.level}</Badge>{prompt.completed && <Badge className="bg-emerald-100 text-emerald-800"><CheckCircle2 className="h-3 w-3" /> Melhor nota: {prompt.bestScore}%</Badge>}</div>}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-5 lg:col-span-2">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="space-y-5 xl:col-span-2">
           <div className="rounded-2xl border bg-white p-5 shadow-sm">
             <h2 className="mb-2 text-lg font-bold text-slate-900">Proposta</h2>
             {prompt.instructions && <p className="text-sm text-slate-600">{prompt.instructions}</p>}

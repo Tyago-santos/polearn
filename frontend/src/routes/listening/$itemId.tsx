@@ -83,8 +83,8 @@ function ListeningDetailPage() {
         actions={<div className="flex flex-wrap gap-2"><Badge>{item.level}</Badge>{item.accent && <Badge>Sotaque {item.accent}</Badge>}{data.progress.completed && <Badge className="bg-emerald-100 text-emerald-800"><CheckCircle2 className="h-3 w-3" /> Concluído · {data.progress.bestScore}%</Badge>}</div>}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-5 lg:col-span-2">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="space-y-5 xl:col-span-2">
           <div className="rounded-2xl border bg-gradient-to-br from-sky-600 to-primary p-6 text-white shadow-sm">
             <p className="text-xs font-bold uppercase tracking-widest text-white/75">Player de áudio</p>
             <div className="mt-4 flex flex-wrap items-center gap-3">

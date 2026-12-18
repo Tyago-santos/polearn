@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams , createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, BookOpen, CheckCircle2, Clock, PlayCircle, Target } from "lucide-react";
@@ -36,10 +36,17 @@ function LessonDetailPage() {
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [runKey, setRunKey] = useState(0);
+  const exerciseRef = useRef<HTMLDivElement | null>(null);
   const detailQuery = useQuery({
     queryKey: ["lesson", lessonId],
     queryFn: () => apiGet<LessonDetail>(`/lessons/${lessonId}`),
   });
+
+  useEffect(() => {
+    if (session && window.matchMedia("(max-width: 1279px)").matches) {
+      exerciseRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [session]);
 
   if (detailQuery.isLoading) return <Loading label="Carregando lição..." />;
   if (detailQuery.isError) return <ErrorBox message={errorMessage(detailQuery.error)} onRetry={() => detailQuery.refetch()} />;
@@ -79,8 +86,8 @@ function LessonDetailPage() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-5">
-        <div className={`space-y-5 ${session ? "lg:col-span-2" : "lg:col-span-3"}`}>
+      <div className="grid gap-6 xl:grid-cols-5">
+        <div className={`space-y-5 ${session ? "xl:col-span-2" : "xl:col-span-3"}`}>
           {content.introduction && (
             <section className="rounded-2xl border bg-white p-5 shadow-sm">
               <h2 className="mb-2 text-lg font-bold text-slate-900">Introdução</h2>
@@ -124,7 +131,7 @@ function LessonDetailPage() {
           </div>
         </div>
 
-        <div className={`${session ? "lg:col-span-3" : "lg:col-span-2"}`}>
+        <div ref={exerciseRef} className={`scroll-mt-20 ${session ? "xl:col-span-3" : "xl:col-span-2"}`}>
           {session ? (
             <ExercisePlayer
               key={runKey}

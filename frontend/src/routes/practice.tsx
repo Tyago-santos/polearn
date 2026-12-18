@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSearch , createFileRoute } from "@tanstack/react-router";
 import { Brain, Sparkles, Wand2 } from "lucide-react";
@@ -39,6 +39,13 @@ function PracticePage() {
   const [session, setSession] = useState<PracticeSession | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const practiceRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (session && window.matchMedia("(max-width: 1279px)").matches) {
+      practiceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [session]);
 
   function toggleType(id: string) {
     setTypes((prev) => (prev.includes(id) ? prev.filter((t) => t !== id) : [...prev, id]));
@@ -71,7 +78,7 @@ function PracticePage() {
         icon={<Brain className="h-5 w-5" />}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 xl:grid-cols-3">
         <div className="space-y-4 rounded-2xl border bg-white p-5 shadow-sm">
           <div>
             <label className="mb-1 block text-sm font-semibold text-slate-700">Tópico (opcional)</label>
@@ -116,7 +123,7 @@ function PracticePage() {
           </div>
         </div>
 
-        <div className="lg:col-span-2">
+        <div ref={practiceRef} className="scroll-mt-20 xl:col-span-2">
           {session ? (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">

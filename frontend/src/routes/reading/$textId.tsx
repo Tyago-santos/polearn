@@ -77,8 +77,8 @@ function ReadingDetailPage() {
         actions={<div className="flex flex-wrap gap-2"><Badge>{display.level}</Badge>{data.progress.completed && <Badge className="bg-emerald-100 text-emerald-800"><CheckCircle2 className="h-3 w-3" /> Concluído · {data.progress.bestScore}%</Badge>}</div>}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <article className="space-y-5 lg:col-span-2">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <article className="space-y-5 xl:col-span-2">
           {adapted && (
             <div className="rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
               <p><strong>Texto adaptado para {adapted.level}.</strong> {adapted.summary}</p>

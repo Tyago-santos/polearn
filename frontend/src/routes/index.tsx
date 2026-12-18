@@ -63,8 +63,8 @@ function DashboardPage() {
         <StatCard label="Domínio médio" value={`${data.progress.averageMasteryPercent}%`} hint={`${data.progress.topicsPracticed} tópicos praticados`} icon={<BookOpen className="h-4 w-4" />} />
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
-        <div className="space-y-5 lg:col-span-2">
+      <div className="mt-5 grid gap-5 xl:grid-cols-3">
+        <div className="space-y-5 xl:col-span-2">
           <div className="rounded-2xl border bg-gradient-to-br from-primary to-sky-500 p-6 text-white shadow-sm">
             <p className="text-xs font-bold uppercase tracking-widest text-white/80">Próxima lição</p>
             {data.nextLesson ? (

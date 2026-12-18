@@ -48,8 +48,8 @@ function ProgressPage() {
         <StatCard label="Sessões" value={data.totals.sessions} hint={`${data.totals.completedLessons} lições · ${data.totals.studyDays} dias de estudo`} icon={<Activity className="h-4 w-4" />} />
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
-        <div className="space-y-5 lg:col-span-2">
+      <div className="mt-5 grid gap-5 xl:grid-cols-3">
+        <div className="space-y-5 xl:col-span-2">
           <div className="rounded-2xl border bg-white p-5 shadow-sm">
             <h2 className="mb-3 font-bold text-slate-900">Atividade dos últimos 7 dias</h2>
             <div className="flex h-40 items-end gap-2">

@@ -93,7 +93,7 @@ export function AppShell() {
         </div>
       )}
       <div className="mx-auto flex max-w-[1400px]">
-        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r bg-white lg:flex">
+        <aside className="sticky top-0 hidden h-dvh w-52 shrink-0 flex-col border-r bg-white lg:flex xl:w-60">
           <Link to="/" className="flex items-center gap-2 px-5 py-5 text-xl font-extrabold text-primary">
             <Languages className="h-6 w-6" /> PoLearn
           </Link>
@@ -126,7 +126,7 @@ export function AppShell() {
 
         <div className="min-w-0 flex-1">
           <header className="sticky top-0 z-20 border-b bg-white/95 backdrop-blur">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:px-8">
               <div className="flex items-center gap-3">
                 <Link to="/" className="flex items-center gap-2 text-lg font-extrabold text-primary lg:hidden">
                   <Languages className="h-5 w-5" /> PoLearn
@@ -206,7 +206,7 @@ export function AppShell() {
               })}
             </nav>
           </header>
-          <main className="px-4 py-6 sm:px-6 lg:px-8">
+          <main className="px-4 py-6 sm:px-6 xl:px-8">
             <Outlet />
           </main>
         </div>

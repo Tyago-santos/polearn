@@ -80,8 +80,8 @@ function RankingPage() {
             </div>
           )}
 
-          <div className="overflow-hidden rounded-2xl border bg-white shadow-sm">
-            <table className="w-full text-left text-sm">
+          <div className="overflow-x-auto rounded-2xl border bg-white shadow-sm">
+            <table className="w-full min-w-[620px] text-left text-sm">
               <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-400">
                 <tr><th className="px-4 py-3">#</th><th className="px-4 py-3">Estudante</th><th className="px-4 py-3">Idioma</th><th className="px-4 py-3">Nível</th><th className="px-4 py-3 text-right">{period === "total" ? "XP total" : period === "weekly" ? "XP semanal" : "XP mensal"}</th></tr>
               </thead>

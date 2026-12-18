@@ -102,8 +102,8 @@ function ConversationSessionPage() {
         actions={<div className="flex gap-2"><Badge>{session.level}</Badge><Badge className={completed ? "bg-emerald-100 text-emerald-800" : "bg-sky-100 text-sky-800"}>{completed ? "Finalizada" : "Em andamento"}</Badge></div>}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="xl:col-span-2">
           <div className="flex min-h-[65vh] flex-col rounded-2xl border bg-white shadow-sm">
             <div className="max-h-[55vh] flex-1 space-y-4 overflow-y-auto p-5">
               {session.messages.map((msg) => (
