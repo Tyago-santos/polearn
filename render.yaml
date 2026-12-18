@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: polearn
+    runtime: static
+    repo: https://github.com/Tyago-santos/polearn
+    branch: main
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    autoDeployTrigger: commit
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: VITE_API_URL
+        value: https://polearn-api.onrender.com/api
+      - key: VITE_AUTH_MODE
+        value: firebase
+      - key: VITE_FIREBASE_API_KEY
+        value: AIzaSyBJHSI1g5c932WJxPLLpW1Xta1iDlf5Epk
+      - key: VITE_FIREBASE_AUTH_DOMAIN
+        value: stars-fe2bb.firebaseapp.com
+      - key: VITE_FIREBASE_PROJECT_ID
+        value: stars-fe2bb
+      - key: VITE_FIREBASE_STORAGE_BUCKET
+        value: stars-fe2bb.firebasestorage.app
+      - key: VITE_FIREBASE_MESSAGING_SENDER_ID
+        value: "543064449584"
+      - key: VITE_FIREBASE_APP_ID
+        value: "1:543064449584:web:f142b758af5022fedb83f5"
