@@ -1,0 +1,7 @@
+{
+  "name": "polearn-web",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend ci && npm --prefix frontend run build && rm -rf dist && cp -r frontend/dist dist"
+  }
+}
