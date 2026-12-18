@@ -39,3 +39,8 @@ htmlcov/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+
+# Credenciais locais do Firebase (nunca commitar)
+backend/firebase-service-account.json
+backend/secrets/
+**/*service-account*.json
